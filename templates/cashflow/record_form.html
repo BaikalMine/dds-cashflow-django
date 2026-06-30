@@ -1,0 +1,42 @@
+{% extends "cashflow/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="page-title compact">
+    <div>
+        <h1>{{ title }}</h1>
+        <p>Тип определяет доступные категории, категория определяет доступные подкатегории.</p>
+    </div>
+</section>
+
+<form class="form-panel" method="post" data-dependent-form
+      data-categories-url="{% url 'cashflow:ajax_categories' %}"
+      data-subcategories-url="{% url 'cashflow:ajax_subcategories' %}">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+        <div class="form-errors">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <div class="form-grid">
+        {% for field in form %}
+            <label class="field">
+                <span>{{ field.label }}{% if field.field.required %}<b>*</b>{% endif %}</span>
+                {{ field }}
+                {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+                {% for error in field.errors %}
+                    <em>{{ error }}</em>
+                {% endfor %}
+            </label>
+        {% endfor %}
+    </div>
+
+    <div class="form-actions">
+        <button class="button primary" type="submit">Сохранить</button>
+        <a class="button secondary" href="{% url 'cashflow:record_list' %}">Отмена</a>
+    </div>
+</form>
+
+<script src="{% static 'cashflow/dependent-selects.js' %}"></script>
+{% endblock %}

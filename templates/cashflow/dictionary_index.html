@@ -1,0 +1,21 @@
+{% extends "cashflow/base.html" %}
+
+{% block title %}Справочники{% endblock %}
+
+{% block content %}
+<section class="page-title">
+    <div>
+        <h1>Справочники</h1>
+        <p>Управление статусами, типами, категориями и подкатегориями с сохранением зависимостей.</p>
+    </div>
+</section>
+
+<div class="dictionary-grid">
+    {% for kind, config in dictionaries.items %}
+        <a class="dictionary-tile" href="{% url 'cashflow:dictionary_list' kind %}">
+            <strong>{{ config.title }}</strong>
+            <span>Открыть управление</span>
+        </a>
+    {% endfor %}
+</div>
+{% endblock %}

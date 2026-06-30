@@ -1,0 +1,32 @@
+{% extends "cashflow/base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="page-title compact">
+    <div>
+        <h1>{{ title }}</h1>
+        <p>Сохраните значение справочника и нужные зависимости.</p>
+    </div>
+</section>
+
+<form class="form-panel narrow" method="post">
+    {% csrf_token %}
+    <div class="form-grid">
+        {% for field in form %}
+            <label class="field">
+                <span>{{ field.label }}{% if field.field.required %}<b>*</b>{% endif %}</span>
+                {{ field }}
+                {% for error in field.errors %}
+                    <em>{{ error }}</em>
+                {% endfor %}
+            </label>
+        {% endfor %}
+    </div>
+
+    <div class="form-actions">
+        <button class="button primary" type="submit">Сохранить</button>
+        <a class="button secondary" href="{% url 'cashflow:dictionary_list' kind %}">Отмена</a>
+    </div>
+</form>
+{% endblock %}

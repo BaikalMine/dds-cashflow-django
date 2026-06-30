@@ -1,0 +1,36 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}ДДС{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'cashflow/app.css' %}">
+</head>
+<body>
+    <header class="app-header">
+        <a class="brand" href="{% url 'cashflow:record_list' %}">
+            <span class="brand-mark">₽</span>
+            <span>ДДС</span>
+        </a>
+        <nav class="main-nav" aria-label="Основная навигация">
+            <a href="{% url 'cashflow:record_list' %}">Записи</a>
+            <a href="{% url 'cashflow:record_create' %}">Создать запись</a>
+            <a href="{% url 'cashflow:dictionary_index' %}">Справочники</a>
+            <a href="/api/">API</a>
+            <a href="/admin/">Admin</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message message-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

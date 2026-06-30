@@ -1,0 +1,23 @@
+FROM python:3.13-slim AS collector
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    DJANGO_DEBUG=0 \
+    DJANGO_SECRET_KEY=collectstatic-only-not-used-at-runtime \
+    DJANGO_ALLOWED_HOSTS=localhost
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+RUN python manage.py collectstatic --noinput
+
+FROM nginxinc/nginx-unprivileged:1.27-alpine
+
+COPY docker/frontend/nginx.conf /etc/nginx/nginx.conf
+COPY --from=collector /app/staticfiles /usr/share/nginx/html/static
+
+EXPOSE 8080
